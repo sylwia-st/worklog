@@ -38,6 +38,7 @@ final class SettingsController extends AbstractController
         ],
         'Toggl' => [
             'toggl_token' => ['Token API Toggl Track', 'password', 'Toggl Track → avatar → Profile settings → na dole „API Token”. Zostaw puste, żeby nie zmieniać.'],
+            'toggl_close_minutes' => ['Domykanie do obecności (minuty)', 'number', 'Po pobraniu z Toggla brakujące minuty (do tylu) są rozdzielane między wiersze, żeby suma ticketów równała się obecności – znikają różnice z zaokrągleń i sekundowych luk między wpisami. 0 = wyłączone.'],
         ],
         'Dzień pracy' => [
             'default_start' => ['Domyślna godzina rozpoczęcia', 'time', 'Od tej godziny liczone są godziny „started” worklogów, jeśli nie podasz godziny dnia.'],
@@ -157,7 +158,7 @@ final class SettingsController extends AbstractController
                 $values['lunch_to'] = TimeFormat::minutesToClock($to);
             }
         }
-        foreach (['default_break', 'norm_minutes', 'tolerance_minutes', 'plan_notice_hours'] as $k) {
+        foreach (['default_break', 'norm_minutes', 'tolerance_minutes', 'toggl_close_minutes', 'plan_notice_hours'] as $k) {
             if (!ctype_digit($values[$k])) {
                 $errors[] = 'Pola liczbowe muszą zawierać liczbę całkowitą.';
             }
